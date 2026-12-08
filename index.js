@@ -18,6 +18,7 @@ module.exports = {
     "./rules/media-queries-comment",
     "./rules/mixins-comment",
     "./rules/no-inline-colors",
+    "./rules/right-to-left-comment",
     "./rules/rule-empty-line-before",
     "./rules/selector-class-interpolation",
     "./rules/variables-comment",
@@ -139,6 +140,7 @@ module.exports = {
     "crisp/media-queries-comment": true,
     "crisp/mixins-comment": true,
     "crisp/no-inline-colors": true,
+    "crisp/right-to-left-comment": true,
     "crisp/rule-empty-line-before": true,
     "crisp/selector-class-interpolation": true,
     "crisp/variables-comment": true

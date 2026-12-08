@@ -10,6 +10,7 @@ const rules = [
   ["media-queries-comment", "@media print { .a { display: block; } }"],
   ["mixins-comment", "@mixin hidden { display: none; }"],
   ["no-inline-colors", ".a { color: red; }"],
+  ["right-to-left-comment", '.a { &[dir="rtl"] { display: block; } }'],
   ["rule-empty-line-before", ".a {\n  display: block;\n  .b {}\n}"],
   ["selector-class-interpolation", ".component {}"],
   ["variables-comment", "$a: 1px;"]
@@ -57,7 +58,7 @@ for (const [rule, secondary] of [
   });
 }
 
-for (const rule of ["keyframes-comment", "media-queries-comment", "mixins-comment"]) {
+for (const rule of ["keyframes-comment", "media-queries-comment", "mixins-comment", "right-to-left-comment"]) {
   for (const ignoreFiles of [[1], "animations.scss", null, {}]) {
     test(`${rule}: rejects invalid ignoreFiles ${JSON.stringify(ignoreFiles)}`, async () => {
       const result = await lint(rule, ".a {}", { secondary: { ignoreFiles } });

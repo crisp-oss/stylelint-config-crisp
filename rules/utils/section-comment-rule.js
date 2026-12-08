@@ -2,15 +2,18 @@ const stylelint = require("stylelint");
 const path = require("node:path");
 const { existsSync } = require("node:fs");
 
-// Require one section heading before the first matching at-rule in each block.
-module.exports = (ruleName, heading, isSectionAtRule, ignoredAncestorAtRules = []) => {
+// Require one section heading before the first matching node in each block.
+//   Sections are at-rules by default; pass `{ nodeType: "rule" }` for selectors.
+module.exports = (ruleName, heading, isSectionNode, ignoredAncestorAtRules = [], { nodeType = "atrule" } = {}) => {
+  const nodeLabel = nodeType === "atrule" ? "at-rule" : "block";
+  const isSection = (node) => node.type === nodeType && isSectionNode(node);
   const text = `--> ${heading} <--`;
   const commentLine = `// ${text}`;
   const looseHeading = heading.replace(/-/g, "[-\\s]");
   const looseCommentPattern = new RegExp(`^\\s*(?:-->\\s*)?${looseHeading}(?:\\s*<--)?\\s*$`, "i");
   const messages = stylelint.utils.ruleMessages(ruleName, {
-    expected: `Expected "${commentLine}" comment before the first section at-rule`,
-    expectedIndent: `Expected "${commentLine}" comment to match at-rule indentation`,
+    expected: `Expected "${commentLine}" comment before the first section ${nodeLabel}`,
+    expectedIndent: `Expected "${commentLine}" comment to match ${nodeLabel} indentation`,
     expectedEmptyLine: `Expected an empty line after "${commentLine}"`
   });
 
@@ -35,25 +38,29 @@ module.exports = (ruleName, heading, isSectionAtRule, ignoredAncestorAtRules = [
         return;
       }
 
-      root.walkAtRules((atRule) => {
-        if (!isSectionAtRule(atRule) || hasPreviousSectionAtRule(atRule, isSectionAtRule)) {
+      root.walk((section) => {
+        if (!isSection(section) || hasPreviousSection(section, isSection)) {
           return;
         }
 
         // Nested sections inherit their heading; ignored ancestors need none.
-        let parent = atRule.parent;
+        let parent = section.parent;
 
         while (parent) {
           if (parent.type === "atrule" &&
-              (isSectionAtRule(parent) || ignoredAncestorAtRules.includes(parent.name.toLowerCase()))) {
+              ignoredAncestorAtRules.includes(parent.name.toLowerCase())) {
+            return;
+          }
+
+          if (isSection(parent)) {
             return;
           }
 
           parent = parent.parent;
         }
 
-        const indent = getIndent(atRule);
-        const previousNode = atRule.prev();
+        const indent = getIndent(section);
+        const previousNode = section.prev();
         const isComment = previousNode && previousNode.type === "comment";
         const isExactComment = isComment &&
           previousNode.text === text &&
@@ -61,7 +68,7 @@ module.exports = (ruleName, heading, isSectionAtRule, ignoredAncestorAtRules = [
           previousNode.raws.left === " " &&
           !previousNode.raws.right;
         const newline = root.source.input.css.includes("\r\n") ? "\r\n" : "\n";
-        const report = (message, fix, node = atRule) => {
+        const report = (message, fix, node = section) => {
           stylelint.utils.report({ ruleName, result, node, message, fix });
         };
 
@@ -74,14 +81,14 @@ module.exports = (ruleName, heading, isSectionAtRule, ignoredAncestorAtRules = [
               Object.assign(previousNode.raws, raws);
               setIndent(previousNode, indent, newline);
             } else {
-              atRule.parent.insertBefore(atRule, {
+              section.parent.insertBefore(section, {
                 text,
-                source: atRule.source,
-                raws: { ...raws, before: atRule.raws.before || "" }
+                source: section.source,
+                raws: { ...raws, before: section.raws.before || "" }
               });
             }
 
-            atRule.raws.before = `${newline}${newline}${indent}`;
+            section.raws.before = `${newline}${newline}${indent}`;
           });
 
           return;
@@ -93,9 +100,9 @@ module.exports = (ruleName, heading, isSectionAtRule, ignoredAncestorAtRules = [
           }, previousNode);
         }
 
-        if (!/^(?:\r?\n)[ \t]*(?:\r?\n)[ \t]*$/.test(atRule.raws.before || "")) {
+        if (!/^(?:\r?\n)[ \t]*(?:\r?\n)[ \t]*$/.test(section.raws.before || "")) {
           report(messages.expectedEmptyLine, () => {
-            atRule.raws.before = `${newline}${newline}${indent}`;
+            section.raws.before = `${newline}${newline}${indent}`;
           });
         }
       });
@@ -130,11 +137,11 @@ function isIgnoredFile(filePath, ignoreFiles) {
   return ignoreFiles.some((file) => path.resolve(directory, file) === path.resolve(filePath));
 }
 
-function hasPreviousSectionAtRule(atRule, isSectionAtRule) {
-  let previousNode = atRule.prev();
+function hasPreviousSection(node, isSection) {
+  let previousNode = node.prev();
 
   while (previousNode) {
-    if (previousNode.type === "atrule" && isSectionAtRule(previousNode)) {
+    if (isSection(previousNode)) {
       return true;
     }
 

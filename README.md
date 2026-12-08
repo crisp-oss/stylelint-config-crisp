@@ -117,6 +117,7 @@ Each item has emojis denoting:
 | [media-queries-comment](https://github.com/crisp-oss/stylelint-config-crisp/blob/master/rules/media-queries-comment.js) | Requires a section comment before media queries, except inside mixins | 🟠 | 🟢 |
 | [mixins-comment](https://github.com/crisp-oss/stylelint-config-crisp/blob/master/rules/mixins-comment.js) | Requires a section comment before mixin definitions | 🟠 | 🟢 |
 | [no-inline-colors](https://github.com/crisp-oss/stylelint-config-crisp/blob/master/rules/no-inline-colors.js) | Disallows inline colors in favor of CSS variables | 🟠 | 🟢 |
+| [right-to-left-comment](https://github.com/crisp-oss/stylelint-config-crisp/blob/master/rules/right-to-left-comment.js) | Requires a section comment before right-to-left (`[dir="rtl"]`) blocks, except inside mixins | 🟠 | 🟢 |
 | [rule-empty-line-before](https://github.com/crisp-oss/stylelint-config-crisp/blob/master/rules/rule-empty-line-before.js) | Requires an empty line before multi-line rules, with support for Sass interpolation | 🟠 | 🟢 |
 | [selector-class-interpolation](https://github.com/crisp-oss/stylelint-config-crisp/blob/master/rules/selector-class-interpolation.js) | Requires Sass interpolation in Vue class selectors | 🟠 | 🟢 |
 | [variables-comment](https://github.com/crisp-oss/stylelint-config-crisp/blob/master/rules/variables-comment.js) | Requires a section comment before variables in Vue files, declared after `$c` and before selectors | 🟠 | 🟢 |
