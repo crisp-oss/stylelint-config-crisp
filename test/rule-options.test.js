@@ -11,7 +11,8 @@ const rules = [
   ["mixins-comment", "@mixin hidden { display: none; }"],
   ["no-inline-colors", ".a { color: red; }"],
   ["rule-empty-line-before", ".a {\n  display: block;\n  .b {}\n}"],
-  ["selector-class-interpolation", ".component {}"]
+  ["selector-class-interpolation", ".component {}"],
+  ["variables-comment", "$a: 1px;"]
 ];
 
 test("every configured Crisp rule has a test fixture and is enabled", () => {

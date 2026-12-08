@@ -119,6 +119,7 @@ Each item has emojis denoting:
 | [no-inline-colors](https://github.com/crisp-oss/stylelint-config-crisp/blob/master/rules/no-inline-colors.js) | Disallows inline colors in favor of CSS variables | 🟠 | 🟢 |
 | [rule-empty-line-before](https://github.com/crisp-oss/stylelint-config-crisp/blob/master/rules/rule-empty-line-before.js) | Requires an empty line before multi-line rules, with support for Sass interpolation | 🟠 | 🟢 |
 | [selector-class-interpolation](https://github.com/crisp-oss/stylelint-config-crisp/blob/master/rules/selector-class-interpolation.js) | Requires Sass interpolation in Vue class selectors | 🟠 | 🟢 |
+| [variables-comment](https://github.com/crisp-oss/stylelint-config-crisp/blob/master/rules/variables-comment.js) | Requires a section comment before variables in Vue files, declared after `$c` and before selectors | 🟠 | 🟢 |
 
 ## License
 

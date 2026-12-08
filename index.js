@@ -20,6 +20,7 @@ module.exports = {
     "./rules/no-inline-colors",
     "./rules/rule-empty-line-before",
     "./rules/selector-class-interpolation",
+    "./rules/variables-comment",
 
     "stylelint-order"
   ],
@@ -139,6 +140,7 @@ module.exports = {
     "crisp/mixins-comment": true,
     "crisp/no-inline-colors": true,
     "crisp/rule-empty-line-before": true,
-    "crisp/selector-class-interpolation": true
+    "crisp/selector-class-interpolation": true,
+    "crisp/variables-comment": true
   }
 }
